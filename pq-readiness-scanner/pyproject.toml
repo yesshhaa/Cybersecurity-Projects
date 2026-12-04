@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqscan"
+version = "0.1.0"
+description = "Find quantum-vulnerable cryptography in TLS endpoints and source code; emit a CycloneDX CBOM and a migration-priority report."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = ["cryptography>=43"]
+classifiers = [
+  "Topic :: Security :: Cryptography",
+  "Environment :: Console",
+]
+
+[project.scripts]
+pqscan = "pqscan.cli:main"
+
+[tool.setuptools]
+packages = ["pqscan"]

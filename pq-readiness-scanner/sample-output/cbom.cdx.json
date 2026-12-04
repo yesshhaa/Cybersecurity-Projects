@@ -1,0 +1,1681 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:a2f00f08-c001-4bd0-aaae-875ef06732cc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T04:26:39Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqscan",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqscan:assumption:data_shelf_life_years",
+        "value": "7.0"
+      },
+      {
+        "name": "pqscan:assumption:migration_years",
+        "value": "5.0"
+      },
+      {
+        "name": "pqscan:assumption:deadline_year",
+        "value": "2035"
+      },
+      {
+        "name": "pqscan:assumption:years_to_deadline",
+        "value": "8.1"
+      },
+      {
+        "name": "pqscan:assumption:mosca_exceeded",
+        "value": "True"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/3des",
+      "name": "Triple DES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112
+        },
+        "oid": "1.2.840.113549.3.7"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "classical"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "AES-256-GCM."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/nginx.conf",
+            "line": 8,
+            "additionalContext": "Cipher list configured: Triple DES | ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:AES128-SHA:DES-CBC3-SHA';"
+          },
+          {
+            "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+            "line": 23,
+            "additionalContext": "Cipher (JCA): Triple DES | Cipher c = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/md5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        },
+        "oid": "1.2.840.113549.2.5"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "classical"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "SHA-256 or SHA3-256."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 24,
+            "additionalContext": "MD5 digest | return hashlib.md5(merchant_id.encode()).hexdigest()"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        },
+        "oid": "1.3.14.3.2.26"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "classical"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "SHA-256 or SHA3-256."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+            "line": 16,
+            "additionalContext": "Signature digest (JCA): SHA-1 | Signature s = Signature.getInstance(\"SHA1withRSA\");"
+          },
+          {
+            "location": "web/session.ts",
+            "line": 11,
+            "additionalContext": "Weak digest (node:crypto): SHA-1 | return createHash(\"sha1\").update(body).digest(\"hex\");"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/tls-legacy",
+      "name": "TLS 1.0 / 1.1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "executionEnvironment": "software-plain-ram"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "classical"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "Disable TLS 1.0 and 1.1; serve TLS 1.3 (with TLS 1.2 only where needed)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "Legacy protocol enabled: TLSv1.0, TLSv1.1 | TLSv1.0, TLSv1.1"
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 7,
+            "additionalContext": "Legacy TLS version allowed | ssl_protocols TLSv1 TLSv1.1 TLSv1.2;"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-128",
+      "name": "AES-128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        },
+        "oid": "2.16.840.1.101.3.4.1.2"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "grover"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P3"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "AES-256 (CNSA 2.0 requires 256-bit keys)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443",
+            "additionalContext": "Default session cipher is AES-128 | TLS_AES_128_GCM_SHA256"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "hybrid"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "OK"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "Hybrid post-quantum key exchange negotiated (X25519MLKEM768) | PQ groups accepted: X25519MLKEM768"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "Hybrid post-quantum key exchange negotiated (X25519MLKEM768) | PQ groups accepted: X25519MLKEM768"
+          },
+          {
+            "location": "gateway/tls.go",
+            "line": 14,
+            "additionalContext": "Post-quantum algorithm referenced: X25519MLKEM768 | CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/aes-256",
+      "name": "AES-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        },
+        "oid": "2.16.840.1.101.3.4.1.42"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "resistant"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "OK"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/chacha20",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "resistant"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "OK"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/dh",
+      "name": "Diffie-Hellman (finite field)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.3.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P1"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/sshd_config",
+            "line": 3,
+            "additionalContext": "Key-exchange groups configured: Diffie-Hellman (finite field) | KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ec",
+      "name": "Elliptic curve (use unclear)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "executionEnvironment": "software-plain-ram",
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+). For signatures: ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 19,
+            "additionalContext": "EC key generation | mine = ec.generate_private_key(ec.SECP256R1())"
+          },
+          {
+            "location": "web/session.ts",
+            "line": 4,
+            "additionalContext": "Key pair generation (node:crypto): Elliptic curve (use unclear) | const { privateKey } = generateKeyPairSync(\"ec\", { namedCurve: \"P-256\" });"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.132.1.12"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P1"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "TLS 1.2 still enabled: those sessions fall back to classical ECDHE | TLSv1.2 handshake succeeded"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "TLS 1.2 still enabled: those sessions fall back to classical ECDHE | TLSv1.2 handshake succeeded"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 20,
+            "additionalContext": "ECDH key agreement | return mine.exchange(ec.ECDH(), peer_public)"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.10045.2.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443",
+            "additionalContext": "Leaf certificate key: EC P-256 | signed with ecdsa-with-SHA256"
+          },
+          {
+            "location": "github.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-256 | signed with ecdsa-with-SHA384"
+          },
+          {
+            "location": "github.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-384 | signed with ecdsa-with-SHA384"
+          },
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "Leaf certificate key: EC P-256 | signed with ecdsa-with-SHA256"
+          },
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-256 | signed with ecdsa-with-SHA384"
+          },
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-384 | signed with sha256WithRSAEncryption"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "Leaf certificate key: EC P-256 | signed with ecdsa-with-SHA256"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-256 | signed with ecdsa-with-SHA384"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "Intermediate CA certificate key: EC P-384 | signed with sha256WithRSAEncryption"
+          },
+          {
+            "location": "gateway/tls.go",
+            "line": 26,
+            "additionalContext": "ECDSA | return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+          },
+          {
+            "location": "web/session.ts",
+            "line": 7,
+            "additionalContext": "JWT / JOSE signature algorithm: ECDSA | return jwt.sign({ sub: userId }, privateKey, { algorithm: \"ES256\", expiresIn: \"1h\" });"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P1"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "Stop encrypting with RSA directly. Use ML-KEM-768 to establish a key, then AES-256-GCM (a KEM-DEM / HPKE construction)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "app/crypto_utils.py",
+            "line": 7,
+            "additionalContext": "RSA key generation | VAULT_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+          },
+          {
+            "location": "app/crypto_utils.py",
+            "line": 14,
+            "additionalContext": "RSA-OAEP encryption | padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),"
+          },
+          {
+            "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+            "line": 10,
+            "additionalContext": "Key pair generation (JCA): RSA | KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-kex",
+      "name": "RSA key transport",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "encapsulate",
+            "decapsulate"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P1"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "Disable static-RSA cipher suites now (no forward secrecy), then move to ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443",
+            "additionalContext": "4 static-RSA key-transport suite(s) accepted | AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA256, AES128-SHA256"
+          },
+          {
+            "location": "www.cloudflare.com:443",
+            "additionalContext": "6 static-RSA key-transport suite(s) accepted | AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA256, AES128-SHA256, AES256-SHA, AES128-SHA"
+          },
+          {
+            "location": "www.google.com:443",
+            "additionalContext": "4 static-RSA key-transport suite(s) accepted | AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA, AES128-SHA"
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 8,
+            "additionalContext": "Cipher list configured: RSA key transport | ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:AES128-SHA:DES-CBC3-SHA';"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-sig",
+      "name": "RSA signature",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/keys/server.crt",
+            "line": 1,
+            "additionalContext": "Leaf certificate key: RSA 2048 | signed with sha256WithRSAEncryption"
+          },
+          {
+            "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+            "line": 16,
+            "additionalContext": "Signature (JCA): RSA signature | Signature s = Signature.getInstance(\"SHA1withRSA\");"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "pqscan:quantumThreat",
+          "value": "shor"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P1"
+        },
+        {
+          "name": "pqscan:replacement",
+          "value": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+)."
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443",
+            "additionalContext": "Key exchange is classical only: no ML-KEM hybrid group accepted | accepted groups: x25519, secp256r1"
+          },
+          {
+            "location": "deploy/nginx.conf",
+            "line": 9,
+            "additionalContext": "Key-exchange groups configured: X25519 | ssl_ecdh_curve X25519:prime256v1;"
+          },
+          {
+            "location": "gateway/tls.go",
+            "line": 21,
+            "additionalContext": "TLS curve preference (classical): X25519 | CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256},"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+      "name": "CN=github.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=github.com",
+          "issuerName": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2026-10-30T00:00:00Z",
+          "notValidAfter": "2027-01-27T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "leaf"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+      "name": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+          "issuerName": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2021-03-22T00:00:00Z",
+          "notValidAfter": "2036-03-21T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "intermediate CA"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+      "name": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+          "issuerName": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2021-03-22T00:00:00Z",
+          "notValidAfter": "2038-01-18T23:59:59Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "intermediate CA"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c",
+      "name": "CN=www.cloudflare.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=www.cloudflare.com",
+          "issuerName": "CN=WE1,O=Google Trust Services,C=US",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2026-11-16T17:06:07Z",
+          "notValidAfter": "2027-02-14T18:06:04Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "leaf"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.cloudflare.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "name": "CN=WE1,O=Google Trust Services,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=WE1,O=Google Trust Services,C=US",
+          "issuerName": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2023-12-13T09:00:00Z",
+          "notValidAfter": "2029-02-20T14:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "intermediate CA"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.cloudflare.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "name": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "issuerName": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2023-11-15T03:43:21Z",
+          "notValidAfter": "2028-01-28T00:00:42Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-sig",
+          "subjectPublicKeyRef": "crypto/key/76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "intermediate CA"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.cloudflare.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d",
+      "name": "CN=www.google.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=www.google.com",
+          "issuerName": "CN=WE2,O=Google Trust Services,C=US",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2026-11-03T08:29:37Z",
+          "notValidAfter": "2027-01-26T08:29:36Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "leaf"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.google.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+      "name": "CN=WE2,O=Google Trust Services,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=WE2,O=Google Trust Services,C=US",
+          "issuerName": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2023-12-13T09:00:00Z",
+          "notValidAfter": "2029-02-20T14:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa",
+          "subjectPublicKeyRef": "crypto/key/9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "intermediate CA"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "www.google.com:443"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/be9bc94bd2cd4572f2f08c247cd4468b5616d5bd076f90c422e6cead66f7dd69",
+      "name": "O=pqscan demo,CN=pay.example.internal",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=pqscan demo,CN=pay.example.internal",
+          "issuerName": "O=pqscan demo,CN=pay.example.internal",
+          "certificateFormat": "X.509",
+          "notValidBefore": "2026-12-04T04:05:27Z",
+          "notValidAfter": "2036-12-01T04:05:27Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa-sig",
+          "subjectPublicKeyRef": "crypto/key/be9bc94bd2cd4572f2f08c247cd4468b5616d5bd076f90c422e6cead66f7dd69"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:role",
+          "value": "leaf"
+        },
+        {
+          "name": "pqscan:fingerprintSha256",
+          "value": "be9bc94bd2cd4572f2f08c247cd4468b5616d5bd076f90c422e6cead66f7dd69"
+        },
+        {
+          "name": "pqscan:priority",
+          "value": "P2"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/keys/server.crt",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/github.com:443",
+      "name": "TLS github.com:443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256",
+              "algorithms": [
+                "crypto/algorithm/x25519",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:tlsVersionsAccepted",
+          "value": "1.2, 1.3"
+        },
+        {
+          "name": "pqscan:pqGroupsAccepted",
+          "value": "none"
+        },
+        {
+          "name": "pqscan:negotiatedGroup",
+          "value": "x25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/www.cloudflare.com:443",
+      "name": "TLS www.cloudflare.com:443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/x25519mlkem768",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:tlsVersionsAccepted",
+          "value": "1.2, 1.3"
+        },
+        {
+          "name": "pqscan:pqGroupsAccepted",
+          "value": "X25519MLKEM768"
+        },
+        {
+          "name": "pqscan:negotiatedGroup",
+          "value": "X25519MLKEM768"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/www.google.com:443",
+      "name": "TLS www.google.com:443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384",
+              "algorithms": [
+                "crypto/algorithm/x25519mlkem768",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-CHACHA20-POLY1305",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/chacha20"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "ECDHE-ECDSA-AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "ECDHE-RSA-AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/ecdh",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-GCM-SHA384",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-GCM-SHA256",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            },
+            {
+              "name": "AES256-SHA",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-256"
+              ]
+            },
+            {
+              "name": "AES128-SHA",
+              "algorithms": [
+                "crypto/algorithm/rsa-kex",
+                "crypto/algorithm/aes-128"
+              ]
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "pqscan:tlsVersionsAccepted",
+          "value": "1.0, 1.1, 1.2, 1.3"
+        },
+        {
+          "name": "pqscan:pqGroupsAccepted",
+          "value": "X25519MLKEM768"
+        },
+        {
+          "name": "pqscan:negotiatedGroup",
+          "value": "X25519MLKEM768"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+      "name": "EC P-384 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "name": "EC P-384 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+      "name": "EC P-256 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/ecdsa"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/be9bc94bd2cd4572f2f08c247cd4468b5616d5bd076f90c422e6cead66f7dd69",
+      "name": "RSA 2048 public-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/rsa-sig",
+          "size": 2048
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/59186f849c11",
+      "name": "RSA 2048 private-key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/rsa",
+          "size": 2048
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "deploy/keys/server.key",
+            "line": 1
+          }
+        ]
+      }
+    }
+  ]
+}

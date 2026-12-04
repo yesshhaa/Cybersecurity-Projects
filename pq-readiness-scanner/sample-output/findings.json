@@ -1,0 +1,1257 @@
+[
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "x25519",
+    "title": "Key exchange is classical only: no ML-KEM hybrid group accepted",
+    "detail": "A client offering X25519MLKEM768 got x25519 over TLSv1.3. Recorded sessions can be decrypted once a quantum computer can break the key exchange.",
+    "line": null,
+    "evidence": "accepted groups: x25519, secp256r1",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "x25519",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_128_GCM_SHA256",
+      "pq_groups_supported": [],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange",
+      "exposure": "network"
+    },
+    "score": 90,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "dabc46a07166",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "rsa-kex",
+    "title": "4 static-RSA key-transport suite(s) accepted",
+    "detail": "No forward secrecy: one recovered RSA key decrypts every recorded session that used these suites, classically (if the key leaks) or by quantum attack.",
+    "line": null,
+    "evidence": "AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA256, AES128-SHA256",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "x25519",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_128_GCM_SHA256",
+      "pq_groups_supported": [],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange",
+      "suites": [
+        "AES256-GCM-SHA384",
+        "AES128-GCM-SHA256",
+        "AES256-SHA256",
+        "AES128-SHA256"
+      ],
+      "exposure": "network",
+      "no_pfs": true
+    },
+    "score": 100,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "No forward secrecy: one key decrypts every recorded session",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "b221620cafd3",
+    "replacement": "Disable static-RSA cipher suites now (no forward secrecy), then move to ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "aes-128",
+    "title": "Default session cipher is AES-128",
+    "detail": "Grover's algorithm halves effective strength. CNSA 2.0 requires AES-256.",
+    "line": null,
+    "evidence": "TLS_AES_128_GCM_SHA256",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "x25519",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_128_GCM_SHA256",
+      "pq_groups_supported": [],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange"
+    },
+    "score": 20,
+    "priority": "P3",
+    "reasons": [
+      "Grover's algorithm roughly halves effective key strength"
+    ],
+    "id": "79cc52456ee5",
+    "replacement": "AES-256 (CNSA 2.0 requires 256-bit keys).",
+    "threat": "grover"
+  },
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "ecdsa",
+    "title": "Leaf certificate key: EC P-256",
+    "detail": "CN=github.com (expires 2027-01-27)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA256",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=github.com",
+      "issuer": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+      "not_after": "2027-01-27",
+      "days_left": 54,
+      "role": "leaf",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "fingerprint_sha256": "7dc4d85cf1e310971225bc9a9257679043a243d70a3cc2a91cc5d389892c2776",
+      "position": 0,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2026-10-30T00:00:00Z",
+      "not_after_ts": "2027-01-27T23:59:59Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 40,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Expires in 54 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "7d948e3ee026",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-256",
+    "detail": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB (expires 2036-03-21)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA384",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=Sectigo Public Server Authentication CA DV E36,O=Sectigo Limited,C=GB",
+      "issuer": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+      "not_after": "2036-03-21",
+      "days_left": 3395,
+      "role": "intermediate CA",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA384",
+      "fingerprint_sha256": "873f0ba80e3ac222656dfd04158cc15c2927d42d5d05f01dee4a47eb43a916df",
+      "position": 1,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2021-03-22T00:00:00Z",
+      "not_after_ts": "2036-03-21T23:59:59Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 60,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Valid past 2035"
+    ],
+    "id": "4fa52a0b1922",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "github.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-384",
+    "detail": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB (expires 2038-01-18)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA384",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=Sectigo Public Server Authentication Root E46,O=Sectigo Limited,C=GB",
+      "issuer": "CN=USERTrust ECC Certification Authority,O=The USERTRUST Network,L=Jersey City,ST=New Jersey,C=US",
+      "not_after": "2038-01-18",
+      "days_left": 4063,
+      "role": "intermediate CA",
+      "key_detail": "EC P-384",
+      "signature_algorithm": "ecdsa-with-SHA384",
+      "fingerprint_sha256": "ea6b89ed6907a209ff9188676fb164e7aced894b8996dfbe5ce5bbcc22de4ddd",
+      "position": 2,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2021-03-22T00:00:00Z",
+      "not_after_ts": "2038-01-18T23:59:59Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 60,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Valid past 2035"
+    ],
+    "id": "dba48311b6a7",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "x25519mlkem768",
+    "title": "Hybrid post-quantum key exchange negotiated (X25519MLKEM768)",
+    "detail": "Modern clients get ML-KEM protection against harvest-now-decrypt-later.",
+    "line": null,
+    "evidence": "PQ groups accepted: X25519MLKEM768",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1",
+        "secp384r1",
+        "secp521r1"
+      ],
+      "role": "key-exchange"
+    },
+    "score": 0,
+    "priority": "OK",
+    "reasons": [
+      "Hybrid post-quantum"
+    ],
+    "id": "0df487536c35",
+    "replacement": "",
+    "threat": "hybrid"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "ecdh",
+    "title": "TLS 1.2 still enabled: those sessions fall back to classical ECDHE",
+    "detail": "Hybrid ML-KEM groups are TLS 1.3 only. Keep 1.2 only for clients that need it.",
+    "line": null,
+    "evidence": "TLSv1.2 handshake succeeded",
+    "confidence": "medium",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1",
+        "secp384r1",
+        "secp521r1"
+      ],
+      "role": "key-exchange",
+      "fallback": true,
+      "exposure": "network"
+    },
+    "score": 60,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "Fallback path only; modern clients already get hybrid PQ",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "be1893e1ce3e",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "rsa-kex",
+    "title": "6 static-RSA key-transport suite(s) accepted",
+    "detail": "No forward secrecy: one recovered RSA key decrypts every recorded session that used these suites, classically (if the key leaks) or by quantum attack.",
+    "line": null,
+    "evidence": "AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA256, AES128-SHA256, AES256-SHA, AES128-SHA",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1",
+        "secp384r1",
+        "secp521r1"
+      ],
+      "role": "key-exchange",
+      "suites": [
+        "AES256-GCM-SHA384",
+        "AES128-GCM-SHA256",
+        "AES256-SHA256",
+        "AES128-SHA256",
+        "AES256-SHA",
+        "AES128-SHA"
+      ],
+      "exposure": "network",
+      "no_pfs": true
+    },
+    "score": 100,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "No forward secrecy: one key decrypts every recorded session",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "5f396113d1ab",
+    "replacement": "Disable static-RSA cipher suites now (no forward secrecy), then move to ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "ecdsa",
+    "title": "Leaf certificate key: EC P-256",
+    "detail": "CN=www.cloudflare.com (expires 2027-02-14)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA256",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=www.cloudflare.com",
+      "issuer": "CN=WE1,O=Google Trust Services,C=US",
+      "not_after": "2027-02-14",
+      "days_left": 72,
+      "role": "leaf",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "fingerprint_sha256": "2d9beac2bedd71968e698ec04cb0385b298f33b4eb13015205eb4df0394d560c",
+      "position": 0,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2026-11-16T17:06:07Z",
+      "not_after_ts": "2027-02-14T18:06:04Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 40,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Expires in 72 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "09235fafa7aa",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-256",
+    "detail": "CN=WE1,O=Google Trust Services,C=US (expires 2029-02-20)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA384",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=WE1,O=Google Trust Services,C=US",
+      "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+      "not_after": "2029-02-20",
+      "days_left": 809,
+      "role": "intermediate CA",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA384",
+      "fingerprint_sha256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+      "position": 1,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2023-12-13T09:00:00Z",
+      "not_after_ts": "2029-02-20T14:00:00Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Expires in 809 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "d03285e52928",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.cloudflare.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-384",
+    "detail": "CN=GTS Root R4,O=Google Trust Services LLC,C=US (expires 2028-01-28)",
+    "line": null,
+    "evidence": "signed with sha256WithRSAEncryption",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+      "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+      "not_after": "2028-01-28",
+      "days_left": 419,
+      "role": "intermediate CA",
+      "key_detail": "EC P-384",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "fingerprint_sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "position": 2,
+      "key_algorithm": "ecdsa",
+      "signature_key": "rsa-sig",
+      "not_before_ts": "2023-11-15T03:43:21Z",
+      "not_after_ts": "2028-01-28T00:00:42Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Expires in 419 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "6fb6e4f2bca8",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "x25519mlkem768",
+    "title": "Hybrid post-quantum key exchange negotiated (X25519MLKEM768)",
+    "detail": "Modern clients get ML-KEM protection against harvest-now-decrypt-later.",
+    "line": null,
+    "evidence": "PQ groups accepted: X25519MLKEM768",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange"
+    },
+    "score": 0,
+    "priority": "OK",
+    "reasons": [
+      "Hybrid post-quantum"
+    ],
+    "id": "ffde16d23867",
+    "replacement": "",
+    "threat": "hybrid"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "ecdh",
+    "title": "TLS 1.2 still enabled: those sessions fall back to classical ECDHE",
+    "detail": "Hybrid ML-KEM groups are TLS 1.3 only. Keep 1.2 only for clients that need it.",
+    "line": null,
+    "evidence": "TLSv1.2 handshake succeeded",
+    "confidence": "medium",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange",
+      "fallback": true,
+      "exposure": "network"
+    },
+    "score": 60,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "Fallback path only; modern clients already get hybrid PQ",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "7dfdaf2dcbdf",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "rsa-kex",
+    "title": "4 static-RSA key-transport suite(s) accepted",
+    "detail": "No forward secrecy: one recovered RSA key decrypts every recorded session that used these suites, classically (if the key leaks) or by quantum attack.",
+    "line": null,
+    "evidence": "AES256-GCM-SHA384, AES128-GCM-SHA256, AES256-SHA, AES128-SHA",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange",
+      "suites": [
+        "AES256-GCM-SHA384",
+        "AES128-GCM-SHA256",
+        "AES256-SHA",
+        "AES128-SHA"
+      ],
+      "exposure": "network",
+      "no_pfs": true
+    },
+    "score": 100,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035",
+      "No forward secrecy: one key decrypts every recorded session",
+      "Reachable on a network endpoint, so traffic can be recorded"
+    ],
+    "id": "5e43321597b0",
+    "replacement": "Disable static-RSA cipher suites now (no forward secrecy), then move to ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "tls-legacy",
+    "title": "Legacy protocol enabled: TLSv1.0, TLSv1.1",
+    "detail": "",
+    "line": null,
+    "evidence": "TLSv1.0, TLSv1.1",
+    "confidence": "high",
+    "asset_kind": "protocol",
+    "context": {
+      "negotiated_group": "X25519MLKEM768",
+      "negotiated_version": "TLSv1.3",
+      "negotiated_cipher": "TLS_AES_256_GCM_SHA384",
+      "pq_groups_supported": [
+        "X25519MLKEM768"
+      ],
+      "classical_groups_accepted": [
+        "x25519",
+        "secp256r1"
+      ],
+      "role": "key-exchange"
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer"
+    ],
+    "id": "b9ad4a718268",
+    "replacement": "Disable TLS 1.0 and 1.1; serve TLS 1.3 (with TLS 1.2 only where needed).",
+    "threat": "classical"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "ecdsa",
+    "title": "Leaf certificate key: EC P-256",
+    "detail": "CN=www.google.com (expires 2027-01-26)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA256",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=www.google.com",
+      "issuer": "CN=WE2,O=Google Trust Services,C=US",
+      "not_after": "2027-01-26",
+      "days_left": 53,
+      "role": "leaf",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "fingerprint_sha256": "df5e2537aea584ee55ea45485540964e1c27cfc6f9ca64382d9c963672a4774d",
+      "position": 0,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2026-11-03T08:29:37Z",
+      "not_after_ts": "2027-01-26T08:29:36Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 40,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Expires in 53 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "5401b6804bd1",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-256",
+    "detail": "CN=WE2,O=Google Trust Services,C=US (expires 2029-02-20)",
+    "line": null,
+    "evidence": "signed with ecdsa-with-SHA384",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=WE2,O=Google Trust Services,C=US",
+      "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+      "not_after": "2029-02-20",
+      "days_left": 809,
+      "role": "intermediate CA",
+      "key_detail": "EC P-256",
+      "signature_algorithm": "ecdsa-with-SHA384",
+      "fingerprint_sha256": "9c3f2fd11c57d7c649ad5a0932c0f0d29756f6a0a1c74c43e1e89a62d64cd320",
+      "position": 1,
+      "key_algorithm": "ecdsa",
+      "signature_key": "ecdsa",
+      "not_before_ts": "2023-12-13T09:00:00Z",
+      "not_after_ts": "2029-02-20T14:00:00Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Expires in 809 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "f75269942aec",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "tls",
+    "location": "www.google.com:443",
+    "algorithm": "ecdsa",
+    "title": "Intermediate CA certificate key: EC P-384",
+    "detail": "CN=GTS Root R4,O=Google Trust Services LLC,C=US (expires 2028-01-28)",
+    "line": null,
+    "evidence": "signed with sha256WithRSAEncryption",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+      "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+      "not_after": "2028-01-28",
+      "days_left": 419,
+      "role": "intermediate CA",
+      "key_detail": "EC P-384",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "fingerprint_sha256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+      "position": 2,
+      "key_algorithm": "ecdsa",
+      "signature_key": "rsa-sig",
+      "not_before_ts": "2023-11-15T03:43:21Z",
+      "not_after_ts": "2028-01-28T00:00:42Z",
+      "exposure": "network",
+      "verified": true
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "CA keys are long-lived and every certificate below depends on them",
+      "Expires in 419 days, so it can be reissued with a PQ key on its normal rotation"
+    ],
+    "id": "59c2a6d2a203",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "app/crypto_utils.py",
+    "algorithm": "rsa",
+    "title": "RSA key generation",
+    "detail": "",
+    "line": 7,
+    "evidence": "VAULT_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "py.rsa.keygen",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "May protect confidentiality (use not determined)"
+    ],
+    "id": "4af04cd51b7e",
+    "replacement": "Stop encrypting with RSA directly. Use ML-KEM-768 to establish a key, then AES-256-GCM (a KEM-DEM / HPKE construction).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "app/crypto_utils.py",
+    "algorithm": "rsa",
+    "title": "RSA-OAEP encryption",
+    "detail": "",
+    "line": 14,
+    "evidence": "padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None),",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "py.rsa.oaep",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "aa05a01f8690",
+    "replacement": "Stop encrypting with RSA directly. Use ML-KEM-768 to establish a key, then AES-256-GCM (a KEM-DEM / HPKE construction).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "app/crypto_utils.py",
+    "algorithm": "ec",
+    "title": "EC key generation",
+    "detail": "",
+    "line": 19,
+    "evidence": "mine = ec.generate_private_key(ec.SECP256R1())",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "py.ec.keygen",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "May protect confidentiality (use not determined)"
+    ],
+    "id": "4ebe54b4246b",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+). For signatures: ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "app/crypto_utils.py",
+    "algorithm": "ecdh",
+    "title": "ECDH key agreement",
+    "detail": "",
+    "line": 20,
+    "evidence": "return mine.exchange(ec.ECDH(), peer_public)",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "py.ecdh",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "fcfb0d5a3f32",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "app/crypto_utils.py",
+    "algorithm": "md5",
+    "title": "MD5 digest",
+    "detail": "",
+    "line": 24,
+    "evidence": "return hashlib.md5(merchant_id.encode()).hexdigest()",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "py.md5",
+      "test_path": false
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer",
+      "Check whether this hash is security-relevant (it may be a checksum)"
+    ],
+    "id": "f25bacb099b5",
+    "replacement": "SHA-256 or SHA3-256.",
+    "threat": "classical"
+  },
+  {
+    "source": "config",
+    "location": "deploy/nginx.conf",
+    "algorithm": "tls-legacy",
+    "title": "Legacy TLS version allowed",
+    "detail": "",
+    "line": 7,
+    "evidence": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+    "confidence": "medium",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "cfg.protocols",
+      "test_path": false
+    },
+    "score": 50,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer"
+    ],
+    "id": "8ffde526c6ee",
+    "replacement": "Disable TLS 1.0 and 1.1; serve TLS 1.3 (with TLS 1.2 only where needed).",
+    "threat": "classical"
+  },
+  {
+    "source": "config",
+    "location": "deploy/nginx.conf",
+    "algorithm": "3des",
+    "title": "Cipher list configured: Triple DES",
+    "detail": "",
+    "line": 8,
+    "evidence": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:AES128-SHA:DES-CBC3-SHA';",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "cfg.ciphers",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer"
+    ],
+    "id": "0f500822184c",
+    "replacement": "AES-256-GCM.",
+    "threat": "classical"
+  },
+  {
+    "source": "config",
+    "location": "deploy/nginx.conf",
+    "algorithm": "rsa-kex",
+    "title": "Cipher list configured: RSA key transport",
+    "detail": "",
+    "line": 8,
+    "evidence": "ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:AES128-SHA:DES-CBC3-SHA';",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "cfg.ciphers",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "4d4f11b3ea9f",
+    "replacement": "Disable static-RSA cipher suites now (no forward secrecy), then move to ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "config",
+    "location": "deploy/nginx.conf",
+    "algorithm": "x25519",
+    "title": "Key-exchange groups configured: X25519",
+    "detail": "",
+    "line": 9,
+    "evidence": "ssl_ecdh_curve X25519:prime256v1;",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "cfg.groups",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "70d516fb3840",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "config",
+    "location": "deploy/sshd_config",
+    "algorithm": "dh",
+    "title": "Key-exchange groups configured: Diffie-Hellman (finite field)",
+    "detail": "",
+    "line": 3,
+    "evidence": "KexAlgorithms curve25519-sha256,diffie-hellman-group14-sha256",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "cfg.groups",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "3e574aeaaff4",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "key-material",
+    "location": "deploy/keys/server.crt",
+    "algorithm": "rsa-sig",
+    "title": "Leaf certificate key: RSA 2048",
+    "detail": "O=pqscan demo,CN=pay.example.internal (expires 2036-12-01)",
+    "line": 1,
+    "evidence": "signed with sha256WithRSAEncryption",
+    "confidence": "high",
+    "asset_kind": "certificate",
+    "context": {
+      "subject": "O=pqscan demo,CN=pay.example.internal",
+      "issuer": "O=pqscan demo,CN=pay.example.internal",
+      "not_after": "2036-12-01",
+      "days_left": 3649,
+      "role": "leaf",
+      "key_detail": "RSA 2048",
+      "signature_algorithm": "sha256WithRSAEncryption",
+      "fingerprint_sha256": "be9bc94bd2cd4572f2f08c247cd4468b5616d5bd076f90c422e6cead66f7dd69",
+      "position": 0,
+      "key_algorithm": "rsa-sig",
+      "signature_key": "rsa-sig",
+      "not_before_ts": "2026-12-04T04:05:27Z",
+      "not_after_ts": "2036-12-01T04:05:27Z",
+      "embedded": true,
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Valid past 2035"
+    ],
+    "id": "452009b8b941",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "key-material",
+    "location": "deploy/keys/server.key",
+    "algorithm": "rsa",
+    "title": "Private key committed to source: RSA 2048",
+    "detail": "Anyone with repository access holds this key today, quantum or not.",
+    "line": 1,
+    "evidence": "-----BEGIN RSA PRIVATE KEY-----",
+    "confidence": "high",
+    "asset_kind": "related-crypto-material",
+    "context": {
+      "hardcoded_private_key": true,
+      "key_detail": "RSA 2048",
+      "test_path": false
+    },
+    "score": 80,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "May protect confidentiality (use not determined)",
+      "Private key is in source control"
+    ],
+    "id": "59186f849c11",
+    "replacement": "Stop encrypting with RSA directly. Use ML-KEM-768 to establish a key, then AES-256-GCM (a KEM-DEM / HPKE construction).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "gateway/tls.go",
+    "algorithm": "x25519mlkem768",
+    "title": "Post-quantum algorithm referenced: X25519MLKEM768",
+    "detail": "",
+    "line": 14,
+    "evidence": "CurvePreferences: []tls.CurveID{tls.X25519MLKEM768},",
+    "confidence": "medium",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "any.pqc",
+      "test_path": false
+    },
+    "score": 0,
+    "priority": "OK",
+    "reasons": [
+      "Hybrid post-quantum"
+    ],
+    "id": "e837b8898cec",
+    "replacement": "",
+    "threat": "hybrid"
+  },
+  {
+    "source": "config",
+    "location": "gateway/tls.go",
+    "algorithm": "x25519",
+    "title": "TLS curve preference (classical): X25519",
+    "detail": "",
+    "line": 21,
+    "evidence": "CurvePreferences: []tls.CurveID{tls.X25519, tls.CurveP256},",
+    "confidence": "medium",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "go.tls.curves",
+      "test_path": false
+    },
+    "score": 75,
+    "priority": "P1",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "Protects confidentiality: data recorded today can be decrypted later",
+      "Shelf life 7 y + migration 5 y exceeds the 8.1 y left before 2035"
+    ],
+    "id": "5c076f0122b5",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "gateway/tls.go",
+    "algorithm": "ecdsa",
+    "title": "ECDSA",
+    "detail": "",
+    "line": 26,
+    "evidence": "return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "go.ecdsa",
+      "test_path": false
+    },
+    "score": 50,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help"
+    ],
+    "id": "25aaf61c79e0",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+    "algorithm": "rsa",
+    "title": "Key pair generation (JCA): RSA",
+    "detail": "",
+    "line": 10,
+    "evidence": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "jca.kpg",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "May protect confidentiality (use not determined)"
+    ],
+    "id": "f26b2a279b9b",
+    "replacement": "Stop encrypting with RSA directly. Use ML-KEM-768 to establish a key, then AES-256-GCM (a KEM-DEM / HPKE construction).",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+    "algorithm": "rsa-sig",
+    "title": "Signature (JCA): RSA signature",
+    "detail": "",
+    "line": 16,
+    "evidence": "Signature s = Signature.getInstance(\"SHA1withRSA\");",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "jca.sig",
+      "test_path": false
+    },
+    "score": 50,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help"
+    ],
+    "id": "0ee4d7eaca0d",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+    "algorithm": "sha1",
+    "title": "Signature digest (JCA): SHA-1",
+    "detail": "",
+    "line": 16,
+    "evidence": "Signature s = Signature.getInstance(\"SHA1withRSA\");",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "jca.sig.hash",
+      "test_path": false
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer",
+      "Check whether this hash is security-relevant (it may be a checksum)"
+    ],
+    "id": "829293d752c9",
+    "replacement": "SHA-256 or SHA3-256.",
+    "threat": "classical"
+  },
+  {
+    "source": "code",
+    "location": "src/main/java/com/acme/payments/ReceiptSigner.java",
+    "algorithm": "3des",
+    "title": "Cipher (JCA): Triple DES",
+    "detail": "",
+    "line": 23,
+    "evidence": "Cipher c = Cipher.getInstance(\"DESede/CBC/PKCS5Padding\");",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "jca.cipher",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer"
+    ],
+    "id": "53dbdb1f5162",
+    "replacement": "AES-256-GCM.",
+    "threat": "classical"
+  },
+  {
+    "source": "code",
+    "location": "web/session.ts",
+    "algorithm": "ec",
+    "title": "Key pair generation (node:crypto): Elliptic curve (use unclear)",
+    "detail": "",
+    "line": 4,
+    "evidence": "const { privateKey } = generateKeyPairSync(\"ec\", { namedCurve: \"P-256\" });",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "js.keypair",
+      "test_path": false
+    },
+    "score": 55,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help",
+      "May protect confidentiality (use not determined)"
+    ],
+    "id": "cddaaa48ca41",
+    "replacement": "ML-KEM-768 (FIPS 203). In TLS 1.3, enable the hybrid group X25519MLKEM768 (OpenSSL 3.5+, BoringSSL, Go 1.24+, Java 24+). For signatures: ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "web/session.ts",
+    "algorithm": "ecdsa",
+    "title": "JWT / JOSE signature algorithm: ECDSA",
+    "detail": "",
+    "line": 7,
+    "evidence": "return jwt.sign({ sub: userId }, privateKey, { algorithm: \"ES256\", expiresIn: \"1h\" });",
+    "confidence": "medium",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "any.jwt",
+      "test_path": false
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Shor's algorithm breaks it outright; larger keys do not help"
+    ],
+    "id": "53374b590355",
+    "replacement": "ML-DSA-65 (FIPS 204), or SLH-DSA (FIPS 205) where signatures are long-lived (firmware, roots). Certificates follow once your CA and clients support them.",
+    "threat": "shor"
+  },
+  {
+    "source": "code",
+    "location": "web/session.ts",
+    "algorithm": "sha1",
+    "title": "Weak digest (node:crypto): SHA-1",
+    "detail": "",
+    "line": 11,
+    "evidence": "return createHash(\"sha1\").update(body).digest(\"hex\");",
+    "confidence": "high",
+    "asset_kind": "algorithm",
+    "context": {
+      "rule": "js.hash",
+      "test_path": false
+    },
+    "score": 45,
+    "priority": "P2",
+    "reasons": [
+      "Broken or deprecated today, without any quantum computer",
+      "Check whether this hash is security-relevant (it may be a checksum)"
+    ],
+    "id": "8d122518004a",
+    "replacement": "SHA-256 or SHA3-256.",
+    "threat": "classical"
+  }
+]
