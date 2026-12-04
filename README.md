@@ -22,6 +22,7 @@ Security tools I've built while studying for my MS in Cybersecurity and CompTIA 
 
 | Project | Summary | Stack |
 |---|---|---|
+| [Post-Quantum Readiness Scanner](./pq-readiness-scanner/) | Finds quantum-vulnerable crypto (RSA, ECDH, ECDSA) in TLS endpoints and source code, tests servers for hybrid ML-KEM key exchange, and writes a CycloneDX 1.6 CBOM with a migration queue ranked by harvest-now-decrypt-later risk | Python, OpenSSL 3.5, cryptography |
 | [HashCrack](./Hashcrack/) | Hash cracking with targeted, mutation-based wordlist generation; demonstrates why weak and personal-info passwords fail | Python (stdlib) |
 | [Steganography Tool](./stego-tool/) | LSB message hiding in PNG images with an optional encryption layer | Python |
 
